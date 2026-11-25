@@ -362,3 +362,7 @@ p{margin:0}
   .feld-reihe{grid-template-columns:1fr}
   .formular .btn{align-self:stretch}
 }
+
+/* Ansprechpartner ohne Foto: Name als ruhiger Textblock mit Messing-Linie */
+.hero .person{padding-top:18px;border-top:1px solid #ffffff2e}
+.person.klein{padding-left:16px;border-left:2px solid var(--messing,#A9813E)}
