@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ihr Immobilienangebot</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://efnjeisgkeaxeuxckfov.supabase.co; img-src 'self' https://efnjeisgkeaxeuxckfov.supabase.co data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#F5F7F8">
+<link rel="preload" href="fonts/Inter-400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Inter-700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="seite.css">
+<script src="seite.js" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="rahmen kopf-innen">
+    <span class="absender" id="absender">Ihr Immobilienangebot</span>
+    <span class="plattform">über ImmoPartner</span>
+  </div>
+</header>
+
+<main id="inhalt" class="rahmen" aria-live="polite" aria-busy="true">
+  <div class="laden" id="laden">
+    <div class="laden-balken" aria-hidden="true"></div>
+    <p>Ihr Angebot wird geladen …</p>
+  </div>
+  <noscript><p class="hinweis">Diese Seite benötigt JavaScript, um Ihr persönliches Angebot anzuzeigen.</p></noscript>
+</main>
+
+<div class="kontaktleiste" id="kontaktleiste" hidden></div>
+
+<footer class="fuss">
+  <div class="rahmen">
+    <p id="fuss-text"></p>
+    <p><a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html#immopartner">Datenschutz</a></p>
+    <p class="leise">Bereitgestellt mit ImmoPartner, einer Software der SAKA Real Estate GmbH.</p>
+  </div>
+</footer>
+</body>
+</html>
