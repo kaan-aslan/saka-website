@@ -334,7 +334,9 @@
   async function start() {
     const code = new URLSearchParams(location.search).get('c');
     if (!code || !/^[A-Za-z0-9]{10,32}$/.test(code)) {
-      return fehler('Kein Angebot gefunden', 'Bitte öffnen Sie den vollständigen Link aus Ihrer Nachricht. Wenn das nicht hilft, wenden Sie sich an Ihren Ansprechpartner.');
+      fehler('Kein Angebot gefunden', 'Bitte öffnen Sie den vollständigen Link aus Ihrer Nachricht. Wenn das nicht hilft, wenden Sie sich an Ihren Ansprechpartner.');
+      main.querySelector('.fehler').append(h('p', { class: 'klein' }, 'Sie sind Vertriebspartner oder Bauträger? ', h('a', { href: '/app/' }, 'Zur Anmeldung bei ImmoPartner')));
+      return;
     }
     let d;
     try { d = await rpc(code); } catch {
