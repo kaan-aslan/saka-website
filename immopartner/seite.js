@@ -333,8 +333,12 @@
 
   async function start() {
     const code = new URLSearchParams(location.search).get('c');
-    if (!code || !/^[A-Za-z0-9]{10,32}$/.test(code)) {
-      return fehler('Kein Angebot gefunden', 'Bitte öffnen Sie den vollständigen Link aus Ihrer Nachricht. Wenn das nicht hilft, wenden Sie sich an Ihren Ansprechpartner.');
+    // Ohne Code: Produktseite von ImmoPartner
+    if (!code) { location.replace('plattform.html'); return; }
+    if (!/^[A-Za-z0-9]{10,32}$/.test(code)) {
+      fehler('Kein Angebot gefunden', 'Bitte öffnen Sie den vollständigen Link aus Ihrer Nachricht. Wenn das nicht hilft, wenden Sie sich an Ihren Ansprechpartner.');
+      main.querySelector('.fehler').append(h('p', { class: 'klein' }, 'Sie sind Vertriebspartner oder Bauträger? ', h('a', { href: 'plattform.html' }, 'Mehr über ImmoPartner')));
+      return;
     }
     let d;
     try { d = await rpc(code); } catch {
@@ -355,7 +359,22 @@
     const urls = await bildAdressen([...pfade]);
 
     const ansicht = d.art === 'einheit' ? ansichtEinheit(d, urls) : d.art === 'auswahl' ? ansichtAuswahl(d, urls) : ansichtProjekt(d, urls);
+    const seitlich = ansicht.querySelector('.seitlich');
+    if (seitlich && typeof window.print === 'function') {
+      const knopf = h('button', { type: 'button', class: 'knopf rand drucken' }, 'Als PDF speichern oder drucken');
+      knopf.addEventListener('click', () => window.print());
+      seitlich.append(h('section', { class: 'karte drucken', 'aria-label': 'Angebot speichern' },
+        h('p', { class: 'klein leise' }, 'Speichern Sie das Angebot mit allen Rechenbeispielen als PDF oder drucken Sie es aus.'), knopf));
+    }
     fertig(ansicht);
   }
+  // Beim Drucken alle aufklappbaren Abschnitte zeigen, danach wieder wie vorher
+  let zugeklappt = [];
+  window.addEventListener('beforeprint', () => {
+    zugeklappt = [...document.querySelectorAll('details:not([open])')];
+    zugeklappt.forEach(x => { x.open = true; });
+  });
+  window.addEventListener('afterprint', () => { zugeklappt.forEach(x => { x.open = false; }); zugeklappt = []; });
+
   start();
 })();

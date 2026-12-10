@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seite nicht gefunden – SAKA Real Estate GmbH</title>
+<meta name="robots" content="noindex">
+<script>
+  // ImmoPartner im Browser (/app/…): tiefe Links an die App weitergeben, die sie wiederherstellt.
+  (function () {
+    var p = location.pathname;
+    var letzter = p.split('/').pop();
+    if (p.indexOf('/app/') === 0 && letzter.indexOf('.') === -1) {
+      location.replace('/app/?p=' + encodeURIComponent(p.slice(4) + location.search) + location.hash);
+    }
+  })();
+</script>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="/" aria-label="SAKA Real Estate GmbH, zur Startseite"><img src="/assets/brand/saka-bildmarke.svg" alt="" width="26" height="46"><span><b>SAKA</b><small>Real Estate</small></span></a>
+  </div>
+</header>
+<main class="recht">
+  <div class="wrap">
+    <h1>Seite nicht gefunden</h1>
+    <p>Diese Adresse gibt es nicht (mehr). <a href="/">Zur Startseite</a></p>
+  </div>
+</main>
+</body>
+</html>

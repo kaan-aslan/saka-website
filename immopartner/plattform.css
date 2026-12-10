@@ -1,0 +1,114 @@
+/* ImmoPartner – Produktseite. Keine Cookies, keine fremden Schriften oder Skripte. Farben wie in der App. */
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(fonts/Inter-400Regular.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(fonts/Inter-500Medium.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(fonts/Inter-600SemiBold.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 700; font-display: swap; src: url(fonts/Inter-700Bold.woff2) format("woff2"); }
+
+:root {
+  --bg: #F5F7F8; --flaeche: #FFFFFF; --senke: #EEF1F3; --text: #17252E; --leise: #56646D; --linie: #E2E7EA; --feld: #85919A;
+  --petrol: #105461; --auf-petrol: #FFFFFF; --petrol-hell: #E4EEF0; --petrol-tief: #0C4D59;
+  --frei: #218564; --reserviert: #D7A13D; --verkauft: #A4ADB5; --auf-frei: #FFFFFF; --auf-reserviert: #17252E; --auf-verkauft: #17252E;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E1418; --flaeche: #151E24; --senke: #1C272E; --text: #E6ECEF; --leise: #9DABB2; --linie: #253239; --feld: #6E7D85;
+    --petrol: #6DB6C3; --auf-petrol: #0A2329; --petrol-hell: #173238; --petrol-tief: #103B44;
+    --frei: #4DB487; --reserviert: #E2B55C; --verkauft: #7C8890; --auf-frei: #0B1F17; --auf-reserviert: #17252E; --auf-verkauft: #0E1418;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--petrol); }
+a:focus-visible { outline: 3px solid var(--petrol); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, p { margin: 0; }
+.rahmen { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.sprung { position: absolute; left: -9999px; }
+.sprung:focus { left: 12px; top: 12px; background: var(--flaeche); padding: 8px 12px; z-index: 10; }
+.leise { color: var(--leise); }
+.klein { font-size: 15px; }
+
+/* Kopf */
+.kopf { border-bottom: 1px solid var(--linie); background: var(--bg); }
+.kopf-innen { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+.marke { display: inline-flex; align-items: center; gap: 10px; color: var(--petrol); text-decoration: none; }
+.marke span { color: var(--text); font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+.anmelden { font-weight: 600; text-decoration: none; padding: 10px 2px; }
+.anmelden:hover { text-decoration: underline; }
+
+/* Einstieg */
+.held { display: grid; gap: 40px; padding-top: 48px; padding-bottom: 32px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 920px) { .held { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); padding-top: 88px; padding-bottom: 104px; gap: 64px; } }
+.held-text { display: grid; gap: 22px; max-width: 34rem; }
+h1 { font-size: clamp(38px, 6.2vw, 64px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+.einleitung { font-size: clamp(18px, 2vw, 20px); line-height: 1.55; color: var(--leise); }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+.knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 10px; font-weight: 700; font-size: 16px; text-decoration: none; border: 1px solid var(--petrol); }
+.knopf.voll { background: var(--petrol); color: var(--auf-petrol); }
+.knopf.voll:hover { background: var(--petrol-tief); border-color: var(--petrol-tief); }
+@media (prefers-color-scheme: dark) { .knopf.voll:hover { background: #8BCAD5; border-color: #8BCAD5; } }
+.knopf.rand { color: var(--text); border-color: var(--feld); font-weight: 600; }
+.knopf.rand:hover { border-color: var(--text); }
+
+/* Hausschnitt: Gebäude im Schnitt, Wohnungen nach Status */
+.haus { margin: 0; display: grid; gap: 14px; }
+.schnitt { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 16px; padding: 28px 24px 22px; }
+.dach { height: 4px; background: var(--text); border-radius: 2px; margin: 0 0 8px 44px; }
+.geschoss { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.gname { width: 36px; flex: 0 0 36px; text-align: right; font-size: 12px; color: var(--leise); font-variant-numeric: tabular-nums; }
+.zellen { flex: 1; display: flex; gap: 5px; }
+.z { flex: 1.2; min-width: 0; aspect-ratio: 0.95; display: flex; align-items: center; justify-content: center; border-radius: 4px;
+  font-size: clamp(10px, 1.4vw, 13px); font-weight: 600; font-variant-numeric: tabular-nums; }
+.z.schmal { flex: 1; }
+.z.frei { background: var(--frei); color: var(--auf-frei); }
+.z.reserviert { background: var(--reserviert); color: var(--auf-reserviert); }
+.z.verkauft { background: var(--verkauft); color: var(--auf-verkauft); background-image: linear-gradient(to top right, transparent calc(50% - 0.6px), rgba(23, 37, 46, .35) 50%, transparent calc(50% + 0.6px)); }
+.grund { height: 10px; margin: 8px 0 0 44px; border-top: 3px solid var(--text);
+  background: repeating-linear-gradient(135deg, var(--leise) 0 1px, transparent 1px 7px); opacity: .7; }
+figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 14px; }
+.legende { display: inline-flex; align-items: center; gap: 7px; }
+.legende i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legende i.frei { background: var(--frei); } .legende i.reserviert { background: var(--reserviert); } .legende i.verkauft { background: var(--verkauft); }
+figcaption .leise { margin-left: auto; font-size: 13px; }
+
+/* Einmalige Bewegung beim Laden: das Haus füllt sich geschossweise von unten */
+@media (prefers-reduced-motion: no-preference) {
+  .z { animation: ein .5s cubic-bezier(.2, .7, .2, 1) both; }
+  .g0 .z { animation-delay: .15s; } .g1 .z { animation-delay: .27s; } .g2 .z { animation-delay: .39s; } .g3 .z { animation-delay: .51s; } .g4 .z { animation-delay: .63s; }
+  @keyframes ein { from { opacity: 0; transform: translateY(6px) scale(.92); } to { opacity: 1; transform: none; } }
+}
+
+/* Abschnitte */
+.block { padding-top: 56px; padding-bottom: 56px; display: grid; gap: 8px; }
+@media (min-width: 920px) { .block { padding-top: 80px; padding-bottom: 80px; } }
+h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; margin-bottom: 24px; text-wrap: balance; }
+.rolle { display: grid; gap: 12px; padding: 28px 0; border-top: 1px solid var(--linie); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 820px) { .rolle { grid-template-columns: 220px minmax(0, 1fr); gap: 40px; } }
+.rolle h3 { font-size: 22px; letter-spacing: -0.02em; font-weight: 700; }
+.satz { font-size: 20px; line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 14px; max-width: 40rem; }
+.rolle ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 46rem; }
+.rolle li { position: relative; padding-left: 22px; color: var(--leise); }
+.rolle li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 10px; border-radius: 2px; background: var(--frei); }
+
+.ablauf-grund { background: var(--petrol-tief); color: #FFFFFF; }
+.ablauf-grund h2 { color: #FFFFFF; }
+.ablauf { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; counter-reset: schritt; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 820px) { .ablauf { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
+.ablauf li { counter-increment: schritt; display: grid; gap: 8px; align-content: start; padding-top: 18px; border-top: 2px solid rgba(255, 255, 255, .35); }
+.ablauf li::before { content: counter(schritt); font-size: 14px; font-weight: 700; color: #9ED6DF; font-variant-numeric: tabular-nums; }
+.ablauf b { font-size: 19px; letter-spacing: -0.01em; }
+.ablauf span { color: #C9DCDF; font-size: 16px; line-height: 1.55; }
+
+.fakten { margin: 0; display: grid; gap: 0; }
+.fakten > div { display: grid; gap: 6px; padding: 20px 0; border-top: 1px solid var(--linie); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 820px) { .fakten > div { grid-template-columns: 220px minmax(0, 1fr); gap: 40px; } }
+.fakten dt { font-weight: 700; }
+.fakten dd { margin: 0; color: var(--leise); max-width: 44rem; }
+
+.schluss { padding-top: 64px; padding-bottom: 88px; display: grid; gap: 18px; justify-items: start; border-top: 1px solid var(--linie); }
+.schluss h2 { margin-bottom: 0; }
+.schluss p { max-width: 38rem; color: var(--leise); font-size: 18px; }
+
+.fuss { border-top: 1px solid var(--linie); padding: 28px 0 40px; font-size: 14px; color: var(--leise); }
+.fuss .rahmen { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.fuss a { color: var(--leise); }

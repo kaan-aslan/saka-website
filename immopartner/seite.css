@@ -144,3 +144,24 @@ body.mit-leiste { padding-bottom: 80px; }
 .fuss { border-top: 1px solid var(--linie); padding: 24px 0 32px; font-size: 13px; color: var(--leise); }
 .fuss .rahmen { display: grid; gap: 6px; }
 .fehler { padding: 48px 0; display: grid; gap: 12px; max-width: 560px; }
+
+/* Speichern und Drucken */
+button.knopf { font: inherit; font-weight: 600; cursor: pointer; width: 100%; }
+@media print {
+  @page { margin: 14mm 12mm; }
+  :root { --bg: #FFFFFF; --flaeche: #FFFFFF; --senke: #F1F3F4; --text: #000000; --leise: #3A4650; --linie: #C9D0D5; --petrol: #0C4D59; }
+  body { background: #FFFFFF; font-size: 11pt; padding-bottom: 0 !important; }
+  .kopf { border-bottom: 1px solid #C9D0D5; }
+  .sprung, .kontaktleiste, .drucken, .knoepfe, .laden { display: none !important; }
+  main { padding-top: 12px; }
+  .raster { grid-template-columns: minmax(0, 1fr) !important; }
+  .seitlich { position: static !important; }
+  .karte, .ergebnis, figure, tr { break-inside: avoid; }
+  .karte { border-color: #C9D0D5; }
+  .ergebnis { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bild { max-height: 70mm; }
+  summary { list-style: none; font-weight: 600; }
+  summary::-webkit-details-marker { display: none; }
+  .scroll { overflow: visible !important; }
+  a { color: inherit; text-decoration: none; }
+}
